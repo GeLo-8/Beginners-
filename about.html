@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beginner's Interactive Kiddie Center - About</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: "Arial", sans-serif;
+    margin:0;
+    padding:0;
+    background: linear-gradient(45deg, #fff8e7, #fffacd, #ffd700);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #003366;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+header { display:flex; justify-content:center; align-items:center; padding:15px 30px; background:#003366; flex-wrap:wrap; }
+.logo-container { display:flex; align-items:center; justify-content:center; }
+.logo-container img { height:120px; }
+
+.page-buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:15px 0; }
+.page-buttons a { position: relative; padding:12px 25px; border-radius:50px; font-weight:bold; font-size:16px; color:#fff; overflow:hidden; text-decoration:none; min-width:130px; display:flex; justify-content:center; align-items:center; transition: all 0.3s ease; }
+.page-buttons a::before { content:""; position:absolute; top:0; left:0; width:100%; height:50%; border-radius:50px 50px 0 0; background: rgba(255,255,255,0.25); pointer-events:none; animation: shineMove 2s linear infinite; }
+@keyframes shineMove { 0%{left:-75%;} 100%{left:125%;} }
+.page-buttons a:hover { transform: translateY(-3px) scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.6); }
+.home, .about, .programs, .gallery, .contact { background: linear-gradient(135deg, #002147, #004080); }
+.home:hover, .about:hover, .programs:hover, .gallery:hover, .contact:hover { background: linear-gradient(135deg, #004080, #336699); }
+.page-buttons a.active { background: linear-gradient(135deg, #ffbf00, #ffd700); color: #003366; box-shadow: 0 6px 14px rgba(0,0,0,0.6); }
+
+.hero { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:40px 20px; }
+.hero h2 { font-family: 'Baloo 2', cursive; font-size:48px; text-shadow:2px 2px 5px rgba(0,0,0,0.3); }
+
+.mascot-container { display:flex; justify-content:center; margin-top:20px; animation: floatMascot 3s ease-in-out infinite; }
+.mascot-container img { height:200px; }
+
+.message-card { max-width:700px; margin:20px auto; padding:20px; background: rgba(255,255,255,0.95); border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); font-size:18px; text-align:center; }
+
+.about-content { max-width:900px; margin:40px auto; padding:0 15px; }
+.section-wrapper { border-radius:15px; margin-bottom:30px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+
+.accordion-section {
+    background: rgba(255,255,255,0.95);
+    padding:20px;
+    cursor: pointer;
+    font-family: 'Baloo 2', cursive;
+    font-size:22px;
+    font-weight:bold;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    transition:0.3s;
+    margin-bottom:5px;
+}
+.accordion-section:hover { background-color: rgba(200,200,255,0.6); }
+.accordion-section:after { content: '\002B'; font-size: 24px; }
+.accordion-section.active:after { content: "\2212"; }
+
+.panel {
+    display: none;
+    padding:20px;
+    background-color: rgba(255,255,255,0.95);
+}
+.panel p { margin:10px 0; line-height:1.6; }
+.panel .highlight { font-weight:bold; color:#004080; }
+
+.fade-in-text { opacity: 0; animation: fadeIn 2s ease forwards 0.5s; }
+.fade-in-mascot { opacity: 0; animation: fadeIn 2s ease forwards 1.5s; }
+.fade-in-card { opacity: 0; animation: fadeIn 2s ease forwards 2.5s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatMascot { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+footer { text-align:center; margin-top:20px; padding:20px; background:#003366; color:white; }
+
+@media(max-width:768px){
+    header{flex-direction:column;align-items:center;}
+    .hero h2{font-size:36px;}
+    .accordion-section { font-size:20px; }
+}
+@media(max-width:480px){
+    .logo-container img{margin:0 0 8px 0;}
+    .hero h2{font-size:28px;}
+    .accordion-section { font-size:18px; }
+    .mascot-container img { height:150px; }
+    .message-card { font-size:16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logo.png" alt="School Logo">
+    </div>
+</header>
+
+<div class="page-buttons">
+    <a href="home.html" class="home">Home</a>
+    <a href="about.html" class="about active">About</a>
+    <a href="programs.html" class="programs">Programs</a>
+    <a href="gallery.html" class="gallery">Gallery</a>
+    <a href="contact.html" class="contact">Contact</a>
+</div>
+
+<div class="hero">
+    <h2 class="fade-in-text">About Us</h2>
+</div>
+
+<div class="mascot-container fade-in-mascot">
+    <img src="mascot.png" alt="Brixie the Mascot">
+</div>
+
+<div class="message-card fade-in-card">
+    We are delighted to partner with you in building a strong educational foundation for your child. 
+    Our center is committed to providing a safe, nurturing, and developmentally appropriate environment 
+    that supports each learner’s growth.
+</div>
+
+<div class="about-content">
+
+    <div class="section-wrapper">
+        <div class="accordion-section">🌟 Vision</div>
+        <div class="panel">
+            <p>A joyful and child-centered learning community that nurtures curiosity, confidence, and character.</p>
+        </div>
+    </div>
+
+    <div class="section-wrapper">
+        <div class="accordion-section">🎯 Mission</div>
+        <div class="panel">
+            <p>To provide early learners with meaningful, interactive, and developmentally appropriate learning experiences that support their holistic growth.</p>
+        </div>
+    </div>
+
+    <div class="section-wrapper">
+        <div class="accordion-section">💖 Core Values</div>
+        <div class="panel">
+            <p><span class="highlight">Respect:</span> Treating everyone with kindness and dignity.</p>
+            <p><span class="highlight">Responsibility:</span> Being accountable for actions and learning.</p>
+            <p><span class="highlight">Kindness:</span> Showing empathy and care to others.</p>
+            <p><span class="highlight">Curiosity:</span> Encouraging questions and exploration.</p>
+            <p><span class="highlight">Excellence:</span> Striving for personal best in everything.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>© 2025 Beginners Interactive Kiddie Center</footer>
+
+<script>
+const accSections = document.querySelectorAll(".accordion-section");
+accSections.forEach(sec => {
+    sec.addEventListener("click", function() {
+        this.classList.toggle("active");
+        const panel = this.nextElementSibling;
+        panel.style.display = (panel.style.display === "block") ? "none" : "block";
+    });
+});
+</script>
+
+</body>
+</html>

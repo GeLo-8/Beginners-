@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beginner's Interactive Kiddie Center - Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+<style>
+/* General Styles */
+body {
+    font-family: "Arial", sans-serif;
+    margin:0;
+    padding:0;
+    background: linear-gradient(45deg, #fff8e7, #fffacd, #ffd700);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #003366;
+}
+@keyframes gradientBG { 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+
+header { display:flex; justify-content:center; align-items:center; padding:15px 30px; background:#003366; flex-wrap:wrap; }
+.logo-container { display:flex; align-items:center; justify-content:center; }
+.logo-container img { height:120px; }
+
+.page-buttons { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:15px 0; }
+.page-buttons a { position: relative; padding:12px 25px; border-radius:50px; font-weight:bold; font-size:16px; color:#fff; overflow:hidden; text-decoration:none; min-width:130px; display:flex; justify-content:center; align-items:center; transition: all 0.3s ease; }
+.page-buttons a::before { content:""; position:absolute; top:0; left:0; width:100%; height:50%; border-radius:50px 50px 0 0; background: rgba(255,255,255,0.25); pointer-events:none; animation: shineMove 2s linear infinite; }
+@keyframes shineMove { 0%{left:-75%;} 100%{left:125%;} }
+.page-buttons a:hover { transform: translateY(-3px) scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.6); }
+.home, .about, .programs, .gallery, .contact { background: linear-gradient(135deg, #002147, #004080); }
+.home:hover, .about:hover, .programs:hover, .gallery:hover, .contact:hover { background: linear-gradient(135deg, #004080, #336699); }
+.page-buttons a.active { background: linear-gradient(135deg, #ffbf00, #ffd700); color: #003366; box-shadow: 0 6px 14px rgba(0,0,0,0.6); }
+
+.hero { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:60px 20px; }
+.hero h2 { font-family: 'Baloo 2', cursive; font-size:48px; text-shadow:2px 2px 5px rgba(0,0,0,0.3); animation: floatText 3s ease-in-out infinite; }
+.hero p { font-size:20px; margin-top:10px; font-style:italic; text-shadow:1px 1px 2px rgba(0,0,0,0.2);}
+@keyframes floatText { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+footer { text-align:center; margin-top:20px; padding:20px; background:#003366; color:white; }
+
+/* Gallery Styles */
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+}
+.gallery-container img {
+    width: 300px;
+    height: auto; /* keeps original aspect ratio */
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+.gallery-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Lightbox Styles */
+#lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.8);
+}
+
+@media(max-width:768px){
+    header{flex-direction:column;align-items:center;} 
+    .hero h2{font-size:36px;} 
+    .hero p{font-size:16px;}
+    .gallery-container img{width:45%;}
+}
+@media(max-width:480px){
+    .logo-container img{margin:0 0 8px 0;} 
+    .hero h2{font-size:28px;} 
+    .hero p{font-size:14px;}
+    .gallery-container img{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-container">
+        <img src="logo.png" alt="School Logo">
+    </div>
+</header>
+
+<div class="page-buttons">
+    <a href="home.html" class="home">Home</a>
+    <a href="about.html" class="about">About</a>
+    <a href="programs.html" class="programs">Programs</a>
+    <a href="gallery.html" class="gallery active">Gallery</a>
+    <a href="contact.html" class="contact">Contact</a>
+</div>
+
+<div class="hero">
+    <h2>Gallery</h2>
+    <p>See our classrooms, activities, and special events in action.</p>
+</div>
+
+<div class="gallery-container">
+    <a href="#lightbox"><img src="school.png" alt="School"></a>
+    <a href="#lightbox"><img src="classroom.jpg" alt="Classroom"></a>
+    <a href="#lightbox"><img src="ofc.jpg" alt="Office"></a>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="this.style.display='none'">
+    <img src="" alt="Expanded Image">
+</div>
+
+<script>
+// JavaScript for Lightbox
+const galleryImages = document.querySelectorAll('.gallery-container img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+
+galleryImages.forEach(img => {
+    img.addEventListener('click', e => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+</script>
+
+<footer>© 2025 Beginners Interactive Kiddie Center</footer>
+
+</body>
+</html>
